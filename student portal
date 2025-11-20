@@ -1,0 +1,193 @@
+import sys 
+users_data = {} 
+
+def register(): 
+
+    f_name= input("Enter first name: ") 
+
+    l_name= input("Enter last name: ") 
+
+    username = input("Enter a username: ") 
+
+    if username in users_data: 
+
+        print("This username is already registered") 
+
+ 
+
+    '''Email = input("Enter your e-mail id: ") 
+
+    Contact = int(input("Enter your contact no.: ")) 
+
+    country = input("Enter country: ") 
+
+    state = input("Enter state: ") 
+
+    city = input("Enter city: ") 
+
+    DOB = input("Enter date of birth: ")''' 
+
+    password = input("Enter password: ") 
+
+    confirm_password = input("Enter confirm password: ") 
+
+     
+
+    while(True): 
+
+        if(confirm_password != password): 
+
+            print("Password does not match\n Please re-enter password") 
+
+            confirm_password = input("Enter confirm password: ") 
+
+        elif(confirm_password == password): 
+
+            print("Registration successful!") 
+
+            users_data[username] = [password] 
+
+            break 
+
+ 
+ 
+
+def login(): 
+
+    username = input("Enter your username: ") 
+
+    if username not in users_data: 
+
+        print("Username not found. Please register first.") 
+
+        return None 
+
+    password = input("Enter your password: ") 
+
+    if users_data[username]["password"] == password: 
+
+        print("Login successful!") 
+
+    else: 
+
+        print("Incorrect password or username.") 
+
+        return None 
+
+ 
+
+def show_profile(username): 
+
+    profile = users_data[username]["profile"] 
+
+    print("User Profile") 
+
+    print("Quizzes Taken: 0") 
+
+    print("Total Score: 0") 
+
+ 
+
+def update_profile(username): 
+
+    DOB = input("Enter date of birth: ") 
+
+    print("update your profile picture") 
+
+    print("choose from gallery")  
+
+ 
+
+     
+
+ 
+
+def logout(username): 
+
+    print("Are you sure you want to logout") 
+
+    choice=input("Enter yes or no: ") 
+
+    if(choice == "yes"): 
+
+        main() 
+
+ 
+
+def exit_page(username): 
+
+    sys.exit() 
+
+
+def main(): 
+
+    while True: 
+
+        print("Welcome to the Student Registration System") 
+
+        print("1. Register") 
+
+        print("2. Login") 
+
+        print("3. Exit") 
+
+        choice = input("Enter your choice: ") 
+
+         
+
+        if choice == "1": 
+
+            register() 
+
+        elif choice == "2": 
+
+            username = login() 
+
+            if username: 
+
+                while True: 
+
+                    print("1. View Profile") 
+
+                    print("2. Update Profile") 
+
+                    print("3. Logout") 
+
+                     
+
+                    sub_choice = input("Enter your choice: ") 
+
+                     
+
+                    if sub_choice == "1": 
+
+                        show_profile(username) 
+
+                    elif sub_choice == "2": 
+
+                        update_profile(username) 
+
+                    elif sub_choice == "3": 
+
+                        logout(username) 
+
+
+                    else: 
+
+                        print("Invalid choice. Try again.") 
+
+        elif choice == "3": 
+
+            print("Exiting... Goodbye!") 
+
+            break 
+
+        else: 
+
+            print("Invalid choice. Try again.") 
+
+ 
+
+# Run the program 
+
+main()
